@@ -1,0 +1,11 @@
+version_id: "v2.0-improved"
+description: "Improved bigram TF-IDF classifier with higher capacity"
+provider: "sklearn"
+model_name: "tfidf-logreg-bigram"
+ngram_max: 2
+max_features: 1200
+regularization_c: 3.0
+warning_drop_pct: 3.0
+critical_drop_pct: 8.0
+drift_window: 7
+drift_min_accuracy: 0.75

@@ -1,0 +1,11 @@
+version_id: "v1.0-baseline"
+description: "Baseline TF-IDF unigram classifier for payment support tickets"
+provider: "sklearn"
+model_name: "tfidf-logreg-unigram"
+ngram_max: 1
+max_features: 500
+regularization_c: 1.0
+warning_drop_pct: 3.0
+critical_drop_pct: 8.0
+drift_window: 7
+drift_min_accuracy: 0.75

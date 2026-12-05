@@ -1,0 +1,11 @@
+version_id: "v3.0-regressed"
+description: "Intentionally degraded config to demonstrate CI regression catching"
+provider: "sklearn"
+model_name: "tfidf-logreg-underfit"
+ngram_max: 1
+max_features: 10
+regularization_c: 0.05
+warning_drop_pct: 3.0
+critical_drop_pct: 8.0
+drift_window: 7
+drift_min_accuracy: 0.75

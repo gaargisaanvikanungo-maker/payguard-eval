@@ -1,0 +1,33 @@
+name: PayGuard Eval CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "configs/**"
+      - "data/**"
+      - "src/**"
+      - "tests/**"
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated unit & regression tests
+        run: pytest -v
+
+      - name: Run baseline then improved regression gate
+        run: |
+          python run_eval.py --config configs/v1_baseline.yaml
+          python run_eval.py --config configs/v2_improved.yaml
